@@ -1,0 +1,81 @@
+def choose_role():
+    """Меню 1: Вибрати ким ввійти."""
+    while True:
+        print("""\n--- Ласкаво просимо в банк ---
+Ким ви хочете увійти?
+1. Клієнт
+2. Працівник банку
+0. Вийти з програми
+""")
+
+        choice = input("Ваш вибір: ").strip()
+
+        match choice:
+            case "1":
+                pass
+            case "2":
+                pass
+            case "0":
+                break
+            case _:
+                print("Некоректне введення! Будь ласка, введіть цифру з меню.")
+
+
+
+def client_menu():
+    """ Меню 2: Вибір для 'Клієнт' """
+    while True:
+        print(""""\n--- Меню клієнта ---
+        1. Перевірити баланс
+        2. Переказ коштів
+        3. Оплатити рахунок
+        4. Історія операцій
+        0. Вийти""")
+
+        choice = input("Ваш вибір: ")
+
+        match choice:
+             case "1":
+               pass
+             case "2":
+                pass
+             case "3":
+                pass
+             case "4":
+                 pass
+             case "0":
+                 pass
+             case _:
+                print("Невірний вибір")
+
+
+
+def worker_menu():
+    """ Меню 3: Вибір для 'Працівник" """
+    while True:
+        print("""\n--- Меню працівника ---
+        1. Баланс будь-якого рахунку
+        2. Історія будь-якого рахунку
+        3. Заблокувати рахунок
+        0. Вийти""")
+
+        choice = input("Ваш вибір: ")
+
+        match choice:
+            case "1":
+                pass
+            case "2":
+                pass
+            case "3":
+                pass
+            case "0":
+                pass
+            case _:
+             print("Невірний вибір")
+
+if __name__ == '__main__':
+
+    choose_role()
+    client_menu()
+    worker_menu()
+
