@@ -1,3 +1,5 @@
+from src.users import register
+
 def choose_role():
     """Меню 1: Вибрати ким ввійти."""
     while True:
@@ -5,6 +7,7 @@ def choose_role():
 Ким ви хочете увійти?
 1. Клієнт
 2. Працівник банку
+3. Зареєструватися
 0. Вийти з програми
 """)
 
@@ -12,20 +15,22 @@ def choose_role():
 
         match choice:
             case "1":
-                pass
+                return "client"
             case "2":
-                pass
+                return "worker"
+            case "3":
+                register()
             case "0":
-                break
+                return "exit"
             case _:
                 print("Некоректне введення! Будь ласка, введіть цифру з меню.")
 
 
 
-def client_menu():
+def client_menu(user_name):
     """ Меню 2: Вибір для 'Клієнт' """
     while True:
-        print(""""\n--- Меню клієнта ---
+        print("""\n--- Меню клієнта ---
         1. Перевірити баланс
         2. Переказ коштів
         3. Оплатити рахунок
@@ -50,7 +55,7 @@ def client_menu():
 
 
 
-def worker_menu():
+def worker_menu(user_name):
     """ Меню 3: Вибір для 'Працівник" """
     while True:
         print("""\n--- Меню працівника ---
@@ -76,6 +81,6 @@ def worker_menu():
 if __name__ == '__main__':
 
     choose_role()
-    client_menu()
-    worker_menu()
+    client_menu(user_name= 'client')
+    worker_menu(user_name='worker')
 
