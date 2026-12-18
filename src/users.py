@@ -1,4 +1,5 @@
-from data.saved_info import users, accounts
+from data.saved_info import users
+from  src.accounts import  create_account
 
 def login(expected_role):
     print(f"\n--- Вхід для {'Клієнта' if expected_role == 'client' else 'Працівника'} ---")
@@ -48,12 +49,8 @@ def register():
         print("Будь ласка, введіть мінімум 4 цифри!")
         return None
 
-    # Додаємо користувача
     users[name] = {"password": password, "role": "client"}
-
-    # Створюємо новий рахунок
-    new_acc_id = f"UA{len(accounts) + 1:03d}"
-    accounts[new_acc_id] = {"owner": name, "balance": 0.0, "blocked": False}
+    new_acc_id = create_account(name)
 
     print(f"Реєстрація успішна! Ваш рахунок: {new_acc_id}. Баланс: 0 грн.")
-    return new_acc_id
+    return None
