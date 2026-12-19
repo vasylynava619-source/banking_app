@@ -1,3 +1,4 @@
+from src.transactions import check_balance, transfer_money
 from src.users import register
 
 def choose_role():
@@ -41,9 +42,9 @@ def client_menu(user_name):
 
         match choice:
              case "1":
-               pass
+               check_balance(user_name)
              case "2":
-                pass
+                transfer_money(user_name)
              case "3":
                 pass
              case "4":
