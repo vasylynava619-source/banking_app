@@ -6,7 +6,7 @@ def check_balance(user_name):
     """Перевірка рахунку користувача"""
     acc_id = get_user_account(user_name)
     if not acc_id:
-        print("Рахунок не знайдено")
+        print("Рахунок не знайдено.")
         return
 
     acc = get_account_by_id(acc_id)
@@ -67,3 +67,58 @@ def transfer_money(sender_name):
 
         print(f"Успішно переказано {amount:.2f} грн на рахунок {recipient_acc_id}!")
 
+def pay_bill(user_name):
+    """Списання коштів за послугу (оплата рахунку)"""
+    acc_id = get_user_account(user_name)
+    if not acc_id:
+        print("Рахунок не знайдено.")
+        return
+    if is_blocked(acc_id):
+        print("Рахунок заблоковано. Оплата неможлива.")
+        return
+
+    service_name=input("Введіть назву послуги:").strip().capitalize()
+
+    try:
+        amount=float(input("Введіть суму для переказу коштів:"))
+    except ValueError:
+        print("Некоректне введення. Будь ласка, введіть суму грошей цифрами.")
+        return
+    if amount <= 0:
+        print("Сума переказу не може бути менше 0!")
+        return
+    if amount > accounts[acc_id]["balance"]:
+        print("Сума не може перевищувати рахунок на вашій карті!")
+        return
+    if amount < accounts[acc_id]["balance"]:
+
+        accounts[acc_id]["balance"] -= amount
+
+        date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        history.append({
+            "date": date_str,
+            "from": acc_id,
+            "to": service_name,
+            "amount": amount,
+            "type": "payment"
+        })
+
+    print(f"Оплата успішна! Сплачено {amount:.2f} грн за послугу: {service_name}")
+
+def show_history(user_name):
+    """Історія операцій клієнта"""
+    acc_id = get_user_account(user_name)
+    if not acc_id:
+        return
+    user_ops=[op for op in history if op["from"] == acc_id or op["to"] == acc_id]
+    if not user_ops:
+        print("Операцій ще немає.")
+        return
+
+    for op in user_ops:
+        if op["type"] == "payment":
+            print(f"[{op['date']}] Оплата послуги '{op['to']}' — {op['amount']:.2f} грн")
+        elif op["from"] == acc_id:
+            print(f"[{op['date']}] Переказ {op['amount']:.2f} грн -> {op['to']}")
+        else:
+            print(f"[{op['date']}] Отримано {op['amount']:.2f} грн <- {op['from']}")

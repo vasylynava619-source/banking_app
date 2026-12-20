@@ -1,4 +1,4 @@
-from src.transactions import check_balance, transfer_money
+from src.transactions import check_balance, transfer_money, show_history, pay_bill
 from src.users import register
 
 def choose_role():
@@ -46,13 +46,14 @@ def client_menu(user_name):
              case "2":
                 transfer_money(user_name)
              case "3":
-                pass
+                pay_bill(user_name)
              case "4":
-                 pass
+                show_history(user_name)
              case "0":
-                 pass
+                print(f"Допобачення, {user_name}! Ви вийшли з акаунту.")
+                break
              case _:
-                print("Невірний вибір")
+                print("Невірний вибір!")
 
 
 
