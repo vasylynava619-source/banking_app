@@ -1,5 +1,7 @@
 from src.transactions import check_balance, transfer_money, show_history, pay_bill
 from src.users import register
+from src.worker import view_all_accounts, view_all_history, worker_block_account
+
 
 def choose_role():
     """Меню 1: Вибрати ким ввійти."""
@@ -61,24 +63,25 @@ def worker_menu(user_name):
     """ Меню 3: Вибір для 'Працівник" """
     while True:
         print("""\n--- Меню працівника ---
-        1. Баланс будь-якого рахунку
-        2. Історія будь-якого рахунку
-        3. Заблокувати рахунок
-        0. Вийти""")
+         1. Переглянути баланс рахунку        
+         2. Переглянути історію рахунку       
+         3. Заблокувати / розблокувати рахунок
+         0. Вийти з акаунту""")
 
         choice = input("Ваш вибір: ")
 
         match choice:
             case "1":
-                pass
+                view_all_accounts()
             case "2":
-                pass
+                view_all_history()
             case "3":
-                pass
+                worker_block_account()
             case "0":
-                pass
+                print(f"Допобачення, {user_name}! Ви вийшли з акаунту.")
+                break
             case _:
-             print("Невірний вибір")
+             print("Невірний вибір!")
 
 if __name__ == '__main__':
 

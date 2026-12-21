@@ -1,5 +1,5 @@
 from data.saved_info import accounts, history
-from src.accounts import get_user_account, get_account_by_id, is_blocked, get_status_text, toggle_block
+from src.accounts import get_user_account, get_account_by_id, is_blocked, get_status_text
 from datetime import datetime
 
 def check_balance(user_name):
