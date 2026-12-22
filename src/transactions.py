@@ -2,6 +2,8 @@ from data.saved_info import accounts, history
 from src.accounts import get_user_account, get_account_by_id, is_blocked, get_status_text
 from datetime import datetime
 
+amount = 0.0
+
 def check_balance(user_name):
     """Перевірка рахунку користувача"""
     acc_id = get_user_account(user_name)
@@ -25,33 +27,38 @@ def transfer_money(sender_name):
         if is_blocked(sender_acc_id):
             print("Ваш рахунок заблоковано. Переказ неможливий.")
             return
+        while True:
+            recipient_acc_id = input("Вкажіть ID рахунку отримувача:\n ").strip().upper()
 
-        recipient_acc_id = input("Вкажіть ID рахунку отримувача: ").strip().upper()
+            if recipient_acc_id == sender_acc_id:
+                print("Не можна переказувати кошти самому собі!")
+                continue
 
-        if recipient_acc_id == sender_acc_id:
-            print("Не можна переказувати кошти самому собі!")
-            return
+            recipient_acc = get_account_by_id(recipient_acc_id)
+            if not recipient_acc:
+                print("Рахунок отримувача не знайдено!")
+                continue
 
-        recipient_acc = get_account_by_id(recipient_acc_id)
-        if not recipient_acc:
-            print("Рахунок отримувача не знайдено!")
-            return
+            if is_blocked(recipient_acc_id):
+                print("Рахунок отримувача заблоковано!")
+                continue
+            break
 
-        if is_blocked(recipient_acc_id):
-            print("Рахунок отримувача заблоковано!")
-            return
+        global amount
 
-        try:
-            amount = float(input("Введіть суму переказу: "))
-            if amount <= 0:
-                print("Сума має бути більшою за 0!")
-                return
-            if amount > accounts[sender_acc_id]["balance"]:
-                print("Недостатньо коштів на рахунку!")
-                return
-        except ValueError:
-            print("Некоректна сума! Введіть число.")
-            return
+        while True:
+            try:
+                amount = float(input("Введіть суму переказу:\n "))
+                if amount <= 0:
+                    print("Сума має бути більшою за 0!")
+                    continue
+                if amount > accounts[sender_acc_id]["balance"]:
+                    print("Недостатньо коштів на рахунку!")
+                    continue
+                break
+            except ValueError:
+                print("Некоректна сума! Введіть число.")
+                continue
 
         accounts[sender_acc_id]["balance"] -= amount
         accounts[recipient_acc_id]["balance"] += amount
@@ -77,19 +84,29 @@ def pay_bill(user_name):
         print("Рахунок заблоковано. Оплата неможлива.")
         return
 
-    service_name=input("Введіть назву послуги:").strip().capitalize()
+    while True:
+        service_name=input("Введіть назву послуги:").strip().capitalize()
+        if not service_name:
+            print("Назва послуги не може бути порожньою!")
+            continue
+        break
 
-    try:
-        amount=float(input("Введіть суму для переказу коштів:"))
-    except ValueError:
-        print("Некоректне введення. Будь ласка, введіть суму грошей цифрами.")
-        return
-    if amount <= 0:
-        print("Сума переказу не може бути менше 0!")
-        return
-    if amount > accounts[acc_id]["balance"]:
-        print("Сума не може перевищувати рахунок на вашій карті!")
-        return
+    global amount
+
+    while True:
+        try:
+            amount=float(input("Введіть суму для переказу коштів:\n"))
+        except ValueError:
+            print("Некоректне введення. Будь ласка, введіть суму грошей цифрами.")
+            continue
+        if amount <= 0:
+            print("Сума переказу не може бути менше 0!")
+            continue
+        if amount > accounts[acc_id]["balance"]:
+            print("Сума не може перевищувати рахунок на вашій карті!")
+            continue
+        break
+
     if amount < accounts[acc_id]["balance"]:
 
         accounts[acc_id]["balance"] -= amount

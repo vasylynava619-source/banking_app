@@ -1,15 +1,20 @@
-from data.saved_info import accounts, history
+from data.saved_info import history
 from src.accounts import get_status_text, get_account_by_id, toggle_block
 
 def view_all_accounts():
     """Запитує ID рахунку і показує інформацію лише про одного клієнта"""
-    acc_id = input("Введіть ID рахунку: ").strip().upper()
-    acc = get_account_by_id(acc_id)
+    while True:
+        acc_id = input("Введіть ID рахунку (або 0 для скасування):\n ").strip().upper()
+        acc = get_account_by_id(acc_id)
 
-    if not acc:
-        print("Рахунок не знайдено!")
-        return
+        if acc_id == "0":
+            print("Скасовано.")
+            return
 
+        if not acc:
+            print("Рахунок не знайдено!")
+            continue
+        break
     print(f"""\n--- Рахунок {acc_id} ---
               Власник: {acc['owner']}
               Баланс: {acc['balance']:.2f} грн.
@@ -17,12 +22,18 @@ def view_all_accounts():
 
 def view_all_history():
     """Запитує ID рахунку і показує історію операцій для лише одного рахунку"""
-    acc_id = input("Введіть ID рахунку: ").strip().upper()
-    acc = get_account_by_id(acc_id)
+    while True:
+        acc_id = input("Введіть ID рахунку (або 0 для скасування): \n").strip().upper()
+        acc = get_account_by_id(acc_id)
 
-    if not acc:
-        print("Рахунок не знайдено!")
-        return
+        if acc_id == "0":
+            print("Скасовано.")
+            return
+
+        if not acc:
+            print("Рахунок не знайдено!")
+            continue
+        break
 
     user_ops = [op for op in history if op["from"] == acc_id or op["to"] == acc_id]
 
@@ -42,14 +53,19 @@ def view_all_history():
 
 def worker_block_account():
     """Блокує або розблоковує рахунок за його ID"""
-    acc_id = input("Введіть ID рахунку: ").strip().upper()
-    acc = get_account_by_id(acc_id)
+    while True:
+        acc_id = input("Введіть ID рахунку (або 0 для скасування): \n").strip().upper()
+        acc = get_account_by_id(acc_id)
 
-    if not acc:
-        print("Рахунок не знайдено!")
-        return
+        if acc_id == "0":
+            print("Скасовано.")
+            return
 
-    new_state=toggle_block(acc_id)
+        if not acc:
+            print("Рахунок не знайдено!")
+            continue
+        break
+
     new_state = toggle_block(acc_id)
     status = "заблоковано" if new_state else "розблоковано"
     print(f"Рахунок {acc_id} успішно {status}!")
