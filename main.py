@@ -1,5 +1,8 @@
 from src.menu import choose_role, client_menu, worker_menu
 from src.users import login
+from colorama import init, Fore
+
+init(autoreset=True)
 
 
 def main():
@@ -8,7 +11,7 @@ def main():
 
 
         if role == 'exit':
-            print("Дякуємо за використання банку. До побачення!")
+            print(Fore.MAGENTA + "Дякуємо за використання банку. До побачення!")
             break
 
         user_name = login(role)
