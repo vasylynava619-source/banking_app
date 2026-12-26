@@ -1,7 +1,7 @@
 from src.transactions import check_balance, transfer_money, show_history, pay_bill
 from src.users import register
 from src.worker import view_all_accounts, view_all_history, worker_block_account
-from colorama import init, Fore, Style
+from colorama import init, Fore
 
 init(autoreset=True)
 
@@ -98,10 +98,4 @@ def worker_menu(user_name):
                 break
             case _:
                 print(Fore.RED + "Некоректне введення! Будь ласка, введіть цифру з меню.")
-
-if __name__ == '__main__':
-
-    choose_role()
-    client_menu(user_name= 'client')
-    worker_menu(user_name='worker')
 

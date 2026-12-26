@@ -6,7 +6,6 @@ from colorama import init, Fore
 
 init(autoreset=True)
 
-amount = 0.0
 
 def check_balance(user_name):
     """Перевірка рахунку користувача"""
@@ -52,7 +51,7 @@ def transfer_money(sender_name):
                 continue
             break
 
-        global amount
+        amount = 0.0
 
         while True:
             try:
@@ -99,7 +98,7 @@ def pay_bill(user_name):
             continue
         break
 
-    global amount
+    amount = 0.0
 
     while True:
         try:
@@ -115,12 +114,10 @@ def pay_bill(user_name):
             continue
         break
 
-    if amount < accounts[acc_id]["balance"]:
+    accounts[acc_id]["balance"] -= amount
 
-        accounts[acc_id]["balance"] -= amount
-
-        date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        history.append({
+    date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    history.append({
             "date": date_str,
             "from": acc_id,
             "to": service_name,

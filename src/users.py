@@ -9,18 +9,13 @@ def login(expected_role):
     print(Fore.LIGHTMAGENTA_EX  + f"--- Вхід для {'Клієнта' if expected_role == 'client' else 'Працівника'} ---")
 
     while True:
+        name = input("Введіть логін (або 0 для скасування):\n ").strip().lower()
 
-        try:
-            name = input("Введіть логін (або 0 для скасування):\n ").strip().lower()
-            if name == "0":
-                print(Fore.LIGHTGREEN_EX + "Скасовано.")
-                return None
-
-            password = input("Введіть пароль: \n ").strip()
-
-        except Exception as e:
-            print(Fore.RED + f"Сталася помилка при введенні: {e}")
+        if name == "0":
+            print(Fore.LIGHTGREEN_EX + "Скасовано.")
             return None
+
+        password = input("Введіть пароль: \n ").strip()
 
         if name in users:
             user_data = users[name]
@@ -51,14 +46,12 @@ def register():
             continue
         break
 
-    password = ""
     while True:
-        try:
-            password_num = int(input("Введіть новий пароль (тільки цифри, мінімум 4): "))
-            password = str(password_num)  # зберігаємо як рядок.
 
-        except ValueError:
-            print(Fore.YELLOW +"Пароль повинен складатися лише з цифр!")
+        password = input("Введіть новий пароль (тільки цифри, мінімум 4): ").strip()
+
+        if not password.isdigit():
+            print(Fore.YELLOW + "Пароль повинен складатися лише з цифр!")
             continue
 
 

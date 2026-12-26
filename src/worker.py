@@ -39,7 +39,7 @@ def view_all_history():
             return
 
         if not acc:
-            print(Fore.LIGHTGREEN_EX +"Рахунок не знайдено!")
+            print(Fore.RED +"Рахунок не знайдено!")
             continue
         break
 

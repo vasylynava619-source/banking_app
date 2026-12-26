@@ -1,5 +1,9 @@
 FROM python:3.13-slim
 
+ENV PYTHONIOENCODING=UTF-8
+ENV PYTHONUNBUFFERED=1
+
+
 WORKDIR /app
 
 COPY requirements.txt .
